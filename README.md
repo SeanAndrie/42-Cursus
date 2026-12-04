@@ -129,8 +129,8 @@
     </td>
   </tr>
   <tr align="center">
-    <td><b> 🚧 | In-Progress</b></td>
-    <td><b> 🚧 | In-Progress</b></td>
-    <td><b> 🚧 | In-Progress</b></td>
+    <td><b> ✅ | 100/100</b></td>
+    <td><b> ✅ | 100/100</b></td>
+    <td><b> ✅ | 100/100</b></td>
   </tr>
 </table>
