@@ -1,24 +1,25 @@
-NAME := mini_serv
+SAMPLE := sample
+PRACT := practice
+
 CC := cc
 CFLAGS := -Wall -Werror -Wextra
 
-SRC := mini_serv.c
-OBJ := $(SRC:%.c=%.o)
+SRCS := mini_serv_sample.c, mini_serv_practice.c
 
-all: $(NAME)
+$(SAMPLE): mini_serv_sample.o
+	$(CC) $(CFLAGS) $< -o $@
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $@
-
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+$(PRACT): mini_serv_practice.o
+	$(CC) $(CFLAGS) $< -o $@
 
 clean:
-	@rm -f $(OBJ)
+	@rm -f mini_serv_sample.o
+	@rm -f mini_serv_practice.o
 
 fclean: clean
-	@rm -f $(NAME)
+	@rm -f $(SAMPLE)
+	@rm -f $(PRACT)
 
-re: fclean all
+re: fclean $(SAMPLE) $(PRACT)
 
 .PHONY: re fclean clean all
