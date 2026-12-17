@@ -1,38 +1,3 @@
-
-/* ==== FIRST RUN ==== */
-/* Includes, server state, socket creation, argument handling, bind & listen */
-
-// MISTAKE: typedef struct { int id; char *buff } t_client (missing semicolon after buff parameter)
-// MISTAKE: sockaddr_addr addr;
-// MISTAKE: forgot to initialize struct with memset/bzero
-// MISTAKE: addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-// MISTAKE: "Not enough parameters\n", must be "Wrong number of parameters\n"
-
-/* ==== SECOND RUN ==== */
-/* Previous run + send_all */
-
-// MISTAKE: SOCKSTREAM, must be SOCK_STREAM
-// MISTAKE: "Not enough parameters\n", must be "Wrong number of parameters\n"
-
-/* ==== THIRD RUN ==== */
-/* Previous runs + add_client, rm_client */
-
-// MISTAKE: incorrect condition in add_client (fd >= maxfd), must be (fd >= FD_SETSIZE)
-
-/* ==== FOURTH RUN ==== */
-/* Previous runs + flush_lines + main loop*/
-
-// MISTAKE: Forgot receiving data in main loop
-// MISTAKE: Forgot to set sizeof(addr) in bind
-// MISTAKE: select must be maxfd + 1, not maxfd
-
-/* ==== FIFTH RUN ==== */
-/* Full Practice */
-
-// MISTAKE: Forgot to set fd to all in add_client
-// MISTAKE: Used strlen on uninitialized tmp, must use sizeof
-// MISTAKE: FD_SET(maxfd, &rd), must be FD_SET(sock, &rd)
-
 #include <stdio.h>
 #include <unistd.h>
 #include <string.h>
