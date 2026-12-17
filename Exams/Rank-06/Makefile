@@ -6,6 +6,8 @@ CFLAGS := -Wall -Werror -Wextra
 
 SRCS := mini_serv_sample.c, mini_serv_practice.c
 
+all: $(SAMPLE) $(PRACT)
+
 $(SAMPLE): mini_serv_sample.o
 	$(CC) $(CFLAGS) $< -o $@
 

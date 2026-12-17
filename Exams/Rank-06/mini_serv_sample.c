@@ -20,7 +20,7 @@ void fatal(void) {
 void send_all(int ex, char *s) {
     for (int fd = 0; fd <= maxfd; fd++)
         if (FD_ISSET(fd, &all) && fd != ex)
-            send(fd, s, strlen(s), 0);
+            send(fd, s, strlen(s), MSG_NOSIGNAL);
 }
 
 // Accept incoming connections
@@ -58,9 +58,9 @@ void flush_lines(int fd) {
     for (char *p; (p = strstr(c[fd].b, "\n")); ) {
         *p = 0;
         char out[strlen(c[fd].b) + 64];
-        sprintf(out, "client :%d: %s\n", c[fd].id, c[fd].b);
+        sprintf(out, "client %d: %s\n", c[fd].id, c[fd].b);
         send_all(fd, out);
-        for (char *d = c[fd].b, *s = p + 1; (*d++ = *s++););
+        memmove(c[fd].b, p + 1, strlen(p + 1) + 1);
     }
 }
 
